@@ -416,7 +416,7 @@ $('.qp').onclick=e=>{if(e.target.tagName!=='BUTTON')return;const m=$('#msgs'),t=
 /* ================= FIREBASE AUTH =================
    1) Firebase console > Project settings > Your apps > Web app > copy the config.
    2) Paste the values below. Leave apiKey empty to stay in demo mode. */
-const FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""};
+const FIREBASE_CONFIG={apiKey:"AIzaSyB7SFf4VfxrPPyZVBKk_R0e4JNpI7GAjjQ",authDomain:"global-pathway-304ca.firebaseapp.com",projectId:"global-pathway-304ca",storageBucket:"",messagingSenderId:"",appId:"1:232962659696:web:893b959db425108219abb5"};
 let fbAuth=null,fbConf=null,fbRC=null;
 const FB_ON=(()=>{try{if(!FIREBASE_CONFIG.apiKey||typeof firebase==='undefined')return false;firebase.initializeApp(FIREBASE_CONFIG);fbAuth=firebase.auth();return true}catch(e){console.error(e);return false}})();
 const FBM={'auth/invalid-credential':'Wrong email or password.','auth/user-not-found':'No account with that email.','auth/wrong-password':'Wrong email or password.','auth/email-already-in-use':'That email is already registered. Try logging in.','auth/weak-password':'Password is too weak.','auth/too-many-requests':'Too many attempts. Please wait and try again.','auth/popup-closed-by-user':'The sign-in window was closed.','auth/invalid-phone-number':'Enter the phone number with country code, e.g. +254…','auth/invalid-verification-code':'That code is not correct.','auth/network-request-failed':'Network error. Check your connection.','auth/operation-not-allowed':'This sign-in method is not enabled in Firebase yet.','auth/unauthorized-domain':'This domain is not authorized in Firebase yet.'};
