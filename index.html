@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EssayPro – Write on your terms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#5B6FE8;--ph:#4A5ED6;--lav:#EEF0FC;--o:#FF8C1A;--oh:#E87A0E;--g:#22C55E;--gold:#F5B700;--h:#23293A;--t:#5A6278;--nav:#22293B;--bd:rgba(91,111,232,.10);--sh:0 10px 30px rgba(60,70,140,.08)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--t);line-height:1.6;overflow-x:hidden;background:#fff}
+h1,h2,h3,.logo b{font-family:'Plus Jakarta Sans',Poppins,sans-serif;color:var(--h);line-height:1.2}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:600;transition:.2s}
+.btn-p{background:var(--p);color:#fff}.btn-p:hover{background:var(--ph)}
+.btn-o{background:var(--o);color:#fff}.btn-o:hover{background:var(--oh)}
+.btn-l{background:#EEF1FD;color:var(--p)}.btn-l:hover{background:#e0e5fb}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 var(--bd)}
+.bar{display:flex;align-items:center;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:10px}.logo b{font-size:1.05rem;letter-spacing:.3px;color:var(--h)}
+.badge{width:36px;height:36px;border-radius:50%;background:var(--p);display:grid;place-items:center;flex:none}
+nav{display:flex;gap:4px;margin:0 auto;align-items:center}
+nav>a,.dd>button{background:none;padding:8px 12px;border-radius:8px;font-weight:500;color:var(--h);font-size:.95rem}
+nav .ind{color:var(--p)}nav>a:hover,.dd>button:hover{background:var(--lav)}
+.dd{position:relative}
+.dd ul{list-style:none;padding:8px;position:absolute;top:100%;left:0;min-width:210px;background:#fff;border-radius:14px;box-shadow:var(--sh),0 0 0 1px var(--bd);display:none}
+.dd.open ul{display:block}.dd li a{display:block;padding:8px 12px;border-radius:8px;color:var(--h);font-size:.92rem}.dd li a:hover{background:var(--lav)}
+.auth{display:flex;gap:8px}.auth .btn{padding:9px 20px}
+.burger{display:none;background:none;margin-left:auto;padding:8px}
+@media(max-width:991px){
+ .burger{display:block}.auth{display:none}
+ nav{position:fixed;top:72px;right:0;bottom:0;width:min(320px,86vw);background:#fff;flex-direction:column;align-items:stretch;padding:16px;margin:0;transform:translateX(100%);transition:.3s;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.08)}
+ nav.open{transform:none}.dd ul{position:static;box-shadow:none;padding:0 0 0 12px}
+ nav .auth{display:flex;margin-top:12px}
+}
+@media(min-width:992px){nav .auth{display:none}}
+/* hero */
+.hero{background:linear-gradient(180deg,#ECE6FD,#F7F5FF);padding:70px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;margin-bottom:16px}
+.hero p{max-width:480px;margin-bottom:24px;font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{background:#fff;border-radius:999px;padding:9px 18px;font-weight:600;color:var(--h);font-size:.9rem;box-shadow:var(--sh)}
+.hero svg{width:100%;height:auto}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}}
+/* benefits */
+.ben{background:radial-gradient(ellipse at top,#EDE9FE,#F6F5FD 70%)}
+.ctr{text-align:center;max-width:720px;margin:0 auto 44px}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800;margin-bottom:12px}
+.lk{color:var(--p);text-decoration:underline}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh);padding:32px;transition:.25s}
+.card:hover{transform:translateY(-5px)}
+.card svg{width:52px;height:52px;margin-bottom:14px}.card h3{margin-bottom:8px;font-size:1.25rem}
+/* experts */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:32px}
+@media(max-width:800px){.split{grid-template-columns:1fr;gap:12px}}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;align-items:center}
+.pill{padding:9px 18px;border-radius:999px;background:#fff;border:1px solid #dfe3f5;color:var(--h);font-weight:500;font-size:.9rem}
+.pill[aria-pressed=true]{background:var(--p);color:#fff;border-color:var(--p)}
+select{padding:9px 14px;border-radius:999px;border:1px solid #dfe3f5;font:inherit;color:var(--h);background:#fff;margin-left:auto}
+.exp{display:grid;grid-template-columns:1.2fr 1.3fr 1fr;background:#fff;border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh);margin-bottom:16px}
+.exp>div{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.exp>div+div{border-left:1px solid #e8eaf6}
+.id{flex-direction:row!important;align-items:center;gap:16px!important}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-family:'Plus Jakarta Sans';flex:none}
+.nm{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--h)}
+.on{font-size:.85rem;display:flex;align-items:center;gap:6px}.on i{width:9px;height:9px;border-radius:50%;background:var(--g)}
+.st{display:flex;justify-content:space-between;gap:10px;font-size:.9rem}.st b{color:var(--h);font-size:1.05rem}
+.st .star{color:var(--gold)}
+.sub{font-size:.8rem;color:var(--p);font-weight:600}
+@media(max-width:700px){.exp{grid-template-columns:1fr}.exp>div+div{border-left:0;border-top:1px solid #e8eaf6}}
+.none{text-align:center;padding:30px}
+/* stepper */
+.steps{background:#F3F0FC}.steps .wrap{display:grid;grid-template-columns:35fr 65fr;gap:48px}
+@media(max-width:900px){.steps .wrap{grid-template-columns:1fr}}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid #d9d6ee;position:relative;scrollbar-width:thin}
+.tabs button{background:none;padding:12px 16px;white-space:nowrap;color:var(--t);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px;transition:.3s}
+.tabs button[aria-selected=true]{color:var(--p);border-bottom-color:var(--p)}
+.stepbody{display:flex;gap:28px;align-items:center;padding-top:32px}
+.ring{position:relative;width:120px;height:120px;flex:none}
+.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:10}
+#arc{stroke:var(--p);stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset .7s ease}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:var(--h);font-family:'Plus Jakarta Sans';font-size:1.3rem}
+@media(max-width:560px){.stepbody{flex-direction:column;text-align:center}}
+/* faq */
+.faq{background:linear-gradient(135deg,#242640,#3F3B74 50%,#524B8E);position:relative;overflow:hidden}
+.faq:before{content:"";position:absolute;top:-120px;left:50%;width:600px;height:400px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(130,120,240,.45),transparent)}
+.faq h2{color:#fff;text-align:center;position:relative;margin-bottom:40px}
+.faq .grid2{align-items:start;position:relative}
+.acc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px}
+.acc button{width:100%;background:none;color:#fff;text-align:left;padding:20px 22px;display:flex;justify-content:space-between;gap:14px;font-weight:600;font-size:1rem}
+.acc button span{font-size:1.5rem;line-height:1;transition:transform .3s}
+.acc button[aria-expanded=true] span{transform:rotate(45deg)}
+.acc .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.acc .ans>div{overflow:hidden;color:#d9d8f0;padding:0 22px;font-size:.95rem}
+.acc button[aria-expanded=true]+.ans{grid-template-rows:1fr}
+.acc button[aria-expanded=true]+.ans>div{padding-bottom:20px}
+/* footer */
+footer{background:var(--nav);color:#c4cadb;padding:64px 0 28px;font-size:.92rem}
+footer h4{color:#fff;margin-bottom:14px;font-family:'Plus Jakarta Sans'}
+.ftop{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;margin-bottom:48px}
+@media(max-width:850px){.ftop{grid-template-columns:1fr}}
+.stores{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+.store{display:flex;align-items:center;gap:8px;background:#000;border:1px solid #666;border-radius:10px;padding:7px 14px;color:#fff;line-height:1.1}
+.store small{display:block;font-size:.62rem;letter-spacing:.5px}.store b{font-size:.95rem}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pay span{background:#fff;color:#333;border-radius:6px;padding:4px 9px;font-size:.72rem;font-weight:700}
+.seal{display:flex;gap:14px;align-items:center;font-size:.8rem}
+.seal svg{flex:none}
+.nl .lab{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:6px}
+#nlerr{color:#FF9838;visibility:hidden}
+.nl form>div{display:flex;gap:10px}
+.nl input[type=email]{flex:1;min-width:0;padding:12px 14px;border-radius:6px;border:0;font:inherit}
+.nl .send{background:none;color:#fff;border:1px solid #fff;padding:0 22px;border-radius:6px;font-weight:600}
+.nl .send:hover{background:#fff;color:var(--nav)}
+.nl label{display:flex;gap:10px;margin-top:14px;font-size:.8rem}
+#nlok{margin-top:10px;color:#7ee2a0;font-size:.85rem}
+.fmid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-bottom:40px}
+@media(max-width:700px){.fmid{grid-template-columns:1fr}}
+.fmid ul{list-style:none;display:grid;gap:8px}.fmid a:hover{color:#fff;text-decoration:underline}
+.fbot{border-top:1px solid rgba(255,255,255,.12);padding-top:28px;display:grid;grid-template-columns:auto 1.6fr auto;gap:28px;align-items:center}
+@media(max-width:900px){.fbot{grid-template-columns:1fr}}
+.fbot .logo b{color:#fff}.fbot .logo b em{font-style:normal;color:#9fabff}
+.fbot select{background:#171d2c;color:#fff;border-color:#3a4258;margin:12px 0 0;display:block}
+.fbot p{font-size:.8rem}.fbot p b{color:#fff}
+.soc{display:flex;gap:10px}.soc a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff;font-weight:700;font-size:.75rem}
+.soc a:hover{background:var(--p)}
+/* floats */
+.fl{position:fixed;bottom:20px;display:flex;gap:10px;z-index:60}
+.fb{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.fb.k{background:#000}
+#up{opacity:0;pointer-events:none;transition:.3s}#up.show{opacity:1;pointer-events:auto}
+.pop{position:fixed;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.22);padding:18px;z-index:70;display:none;width:min(300px,calc(100vw - 40px))}
+.pop.open{display:block}
+#ck{left:20px;bottom:76px}#chat{right:20px;bottom:76px;animation:su .3s}
+@keyframes su{from{transform:translateY(20px);opacity:0}}
+.tg{display:flex;justify-content:space-between;align-items:center;padding:8px 0;color:var(--h);font-size:.9rem}
+.msgs{max-height:200px;overflow:auto;display:grid;gap:8px;margin:10px 0}
+.m{padding:8px 12px;border-radius:12px;font-size:.88rem;max-width:88%}
+.m.u{background:var(--p);color:#fff;justify-self:end}.m.s{background:var(--lav);color:var(--h)}
+.qp{display:flex;flex-wrap:wrap;gap:6px}.qp button{background:#EEF1FD;color:var(--p);border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:600}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(20,24,45,.55);display:none;place-items:center;z-index:100;padding:16px}
+.ov.open{display:grid}
+.mod{background:#fff;border-radius:20px;padding:30px;max-width:460px;width:100%;max-height:90vh;overflow:auto;position:relative;animation:su .25s}
+.mod h3{margin-bottom:12px}.mod label{display:block;font-size:.85rem;color:var(--h);font-weight:600;margin-top:12px}
+.mod input,.mod textarea{width:100%;padding:11px 13px;border:1px solid #d5d9ee;border-radius:10px;font:inherit;margin-top:4px}
+.mod .btn{margin-top:18px;width:100%}
+.x{position:absolute;top:12px;right:14px;background:none;font-size:1.6rem;color:var(--t)}
+.ok{color:#15803d;font-weight:600;margin-top:14px}
+.rv{background:var(--lav);padding:10px 12px;border-radius:10px;margin-top:8px;font-size:.88rem}
+.rv{color:var(--h)}
+.rev{opacity:0;transform:translateY(24px);transition:.7s}.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rev{opacity:1;transform:none}}
+
+/* ---- v2 upgrades: iOS-style motion, auth, payouts ---- */
+:root{--spring:cubic-bezier(.32,.72,0,1)}
+*{-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.btn,.fb,.pill,.so,.gm,.qp button,.tabs button{transition:transform .45s var(--spring),background .3s,box-shadow .3s,color .3s}
+.btn:active,.fb:active,.pill:active,.so:active,.gm:active,.qp button:active{transform:scale(.95)}
+.btn:hover,.fb:hover{transform:translateY(-1px)}
+.btn-c{background:transparent;color:var(--h);border:1.5px solid #d9dcf0}.btn-c:hover{background:var(--lav)}
+nav .auth{flex-wrap:wrap}
+@media(max-width:1180px){nav>a,.dd>button{padding:8px 8px;font-size:.88rem}.auth .btn{padding:8px 14px;font-size:.88rem}.bar{gap:8px}}
+.dd ul{display:block;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.96);transform-origin:top left;transition:opacity .3s,transform .5s var(--spring),visibility .3s}
+.dd.open ul{opacity:1;visibility:visible;transform:none}
+@media(max-width:991px){nav{transition:transform .6s var(--spring)}.dd ul{display:none;opacity:1;visibility:visible;transform:none}.dd.open ul{display:block}}
+.rev{opacity:0;transform:translateY(30px) scale(.98);transition:opacity .9s var(--spring),transform .9s var(--spring)}
+.rev.in{opacity:1;transform:none}
+.card{transition:transform .55s var(--spring),box-shadow .4s}
+.card.in:hover,.card:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 18px 40px rgba(60,70,140,.16)}
+.card.in:active{transform:scale(.975)}
+.card[data-info],.card[data-pay]{cursor:pointer}
+.more{display:inline-block;margin-top:12px;color:var(--p);font-weight:600;font-size:.9rem}
+.exp{transition:transform .5s var(--spring),box-shadow .4s}.exp:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(60,70,140,.14)}
+#arc{transition:stroke-dashoffset 1s var(--spring)}
+.pop.open{animation:pop .5s var(--spring)}
+.pay-sec{background:#fff;padding-top:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:800px){.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.grid3{grid-template-columns:1fr}}
+.po{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:24px 14px}
+.po .lgbox{height:56px;display:grid;place-items:center}
+.po h3{font-size:1.05rem;margin:0}.po .more{margin-top:2px}
+.lg{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:-.5px}
+.note{text-align:center;font-size:.8rem;margin-top:18px}
+.pts{margin:12px 0 0 18px;display:grid;gap:6px;font-size:.92rem}
+/* overlay + sheet */
+.ov{background:rgba(20,24,45,.35);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.ov.open{animation:fade .35s ease}
+.mod{animation:pop .55s var(--spring)}
+.ov.closing{display:grid;animation:fadeout .25s forwards}.ov.closing .mod{animation:popout .25s forwards}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(16px)}to{opacity:1;transform:none}}
+@keyframes popout{to{opacity:0;transform:scale(.96) translateY(8px)}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}}@keyframes fadeout{to{opacity:0}}
+@media(max-width:600px){.ov{place-items:end stretch;padding:0}.mod{border-radius:28px 28px 0 0;max-width:none;padding-top:34px;animation:sheet .6s var(--spring)}.mod:before{content:"";position:absolute;top:10px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:#d4d7e6}}
+/* auth */
+.gm{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;border-radius:14px;background:#fff;color:#1f1f1f;font-weight:600;border:1px solid #e3e6f3;animation:glow 4s linear infinite}
+.gm:hover{transform:scale(1.02)}
+@keyframes glow{0%,100%{box-shadow:0 0 14px 2px rgba(66,133,244,.55)}25%{box-shadow:0 0 16px 3px rgba(234,67,53,.5)}50%{box-shadow:0 0 16px 3px rgba(251,188,5,.55)}75%{box-shadow:0 0 16px 3px rgba(52,168,83,.55)}}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.so{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-radius:12px;background:#f4f5fc;color:var(--h);font-weight:600;font-size:.82rem}
+.or{text-align:center;margin:16px 0 0;position:relative;font-size:.8rem}
+.or:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #e3e6f3}.or span{position:relative;background:#fff;padding:0 10px}
+.pw{position:relative}.pw input{padding-right:64px}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);margin-top:2px;background:none;color:var(--p);font-weight:600;font-size:.8rem;padding:6px}
+.sbar{height:6px;border-radius:4px;background:#e6e8f5;margin-top:10px;overflow:hidden}
+.sbar i{display:block;height:100%;width:0;background:#ef4444;transition:width .6s var(--spring),background .3s}
+.sl{font-size:.8rem;margin-top:5px}
+.rl{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:.78rem;margin-top:8px}
+.rl li{color:#8a90a6;transition:color .3s}.rl li:before{content:"○ "}
+.rl li.ok2{color:#15803d}.rl li.ok2:before{content:"✓ "}
+.gen{background:none;color:var(--p);font-weight:600;font-size:.82rem;margin-top:8px;padding:0}
+.sw{text-align:center;font-size:.85rem;margin-top:14px}.sw a{color:var(--p);font-weight:600}
+.cph{display:flex;gap:12px;align-items:center;margin-bottom:14px;padding:12px;border-radius:14px;background:#FFF4E6}
+.cph h3{margin:0 0 2px}.cph p{font-size:.82rem;line-height:1.4}
+.cpi{width:40px;height:40px;border-radius:12px;background:var(--o);display:grid;place-items:center;flex:none}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a href="#top" class="logo" aria-label="ESSAYPRO.COM home"><span class="badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-12 12 12)"><rect x="5" y="4" width="11" height="16" rx="2"/><path d="M8 9h5M8 13h3"/></g><path d="M20 6l-6 8-1 3 3-1 6-8z"/></svg></span><b>ESSAYPRO.COM</b></a>
+ <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="26" height="26" fill="none" stroke="#23293A" stroke-width="2" stroke-linecap="round"><path d="M4 7h18M4 13h18M4 19h18"/></svg></button>
+ <nav id="nav" aria-label="Main">
+  <a href="#experts">Writers</a><a href="#steps" class="ind">How to order</a>
+  <div class="dd"><button aria-expanded="false" aria-haspopup="true">Services ⌄</button><ul><li><a href="#">Essay Writing</a></li><li><a href="#">Research Papers</a></li><li><a href="#">Dissertations</a></li><li><a href="#">Thesis Help</a></li><li><a href="#">Editing &amp; Proofreading</a></li></ul></div>
+  <div class="dd"><button class="ind" aria-expanded="false" aria-haspopup="true">Top offers ⌄</button><ul><li><a href="#">First-Order Discount</a></li><li><a href="#">Multi-Page Savings</a></li><li><a href="#">Free Formatting</a></li></ul></div>
+  <a href="#experts">Reviews</a>
+  <div class="dd"><button aria-expanded="false" aria-haspopup="true">Support ⌄</button><ul><li><a href="#faq">Help Center</a></li><li><a href="#" data-chat>Live Chat</a></li><li><a href="#">Order Tracking</a></li></ul></div>
+  <div class="dd"><button aria-expanded="false" aria-haspopup="true">Resources ⌄</button><ul><li><a href="#">Writing Tools</a></li><li><a href="#">Citation Generator</a></li><li><a href="#">Blog</a></li><li><a href="#">Guides</a></li></ul></div>
+  <div class="auth"><button class="btn btn-c" data-auth="client">Client Portal</button><button class="btn btn-l" data-auth="login">Log In</button><button class="btn btn-p" data-auth="signup">Sign Up</button></div>
+ </nav>
+ <div class="auth"><button class="btn btn-c" data-auth="client">Client Portal</button><button class="btn btn-l" data-auth="login">Log In</button><button class="btn btn-p" data-auth="signup">Sign Up</button></div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div class="rev"><h1>Write on your terms with EssayPro</h1><p>Join our writer portal, pick the assignments that suit your expertise, and get paid on a reliable schedule.</p>
+ <button class="btn btn-p" data-auth="signup">Apply as a Writer</button>
+ <div class="chips"><span class="chip">Choose your assignments</span><span class="chip">Timely payments</span><span class="chip">And more</span></div></div>
+ <svg viewBox="0 0 400 320" fill="none" stroke="#23293A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Freelance writer at a desk"><circle cx="200" cy="170" r="130" fill="#DCD4FA" stroke="none"/><path d="M60 270h280"/><rect x="190" y="190" width="150" height="14" rx="4" fill="#fff"/><path d="M205 204v66M325 204v66"/><rect x="225" y="130" width="90" height="58" rx="6" fill="#fff"/><path d="M270 188v2M245 150h40M245 164h24"/><path d="M110 270v-70c0-14 10-24 24-24h30c8 0 14 6 14 14v80" fill="#EEF0FC"/><path d="M95 270V220c0-12 10-20 22-20" /><circle cx="150" cy="130" r="26" fill="#fff"/><path d="M128 124c4-20 36-24 44-2" fill="#5B6FE8"/><path d="M178 200l40-14M164 176l40 6"/><path d="M130 270v-40M175 270v-40"/><rect x="85" y="215" width="40" height="55" rx="8" fill="#fff"/></svg>
+</div></section>
+
+<section class="ben"><div class="wrap">
+ <div class="ctr rev"><h2>Why join EssayPro writers team</h2><p>We place high expectations on our <a href="#" class="lk">essay writer</a> candidates, but we offer incredible benefits.</p></div>
+ <div class="grid2">
+  <article class="card rev"><svg viewBox="0 0 48 48" fill="none" stroke="#5B6FE8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="22" height="30" rx="3"/><path d="M11 13h12M11 19h12M11 25h7"/><circle cx="32" cy="32" r="10" fill="#fff"/><path d="M32 26v6l4 3M30 20h4"/></svg><h3>Flexible workload</h3><p>You are your own boss! The amount of work you wish to tackle monthly, weekly or daily, is entirely up to you. The average writer manages up to three orders per day, but if you're determined to do more, we'll be more than happy to offer additional work. We always have a lot of orders, we are the leading service where customers can <a href="#" class="lk">buy an essay.</a></p></article>
+  <article class="card rev"><svg viewBox="0 0 48 48" fill="none" stroke="#5B6FE8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="34" height="26" rx="4"/><path d="M9 13l24-7 2 7M39 22h-8a4 4 0 000 8h8z"/><circle cx="31" cy="26" r="1"/><rect x="26" y="4" width="16" height="9" rx="1" transform="rotate(8 34 8)"/></svg><h3>Timely payments</h3><p>Our writers get paid on the 15th of each month and on the last day of each month. We provide most payments through Payoneer, but we can also send your money straight to your bank account.</p></article>
+  <article class="card rev"><svg viewBox="0 0 48 48" fill="none" stroke="#5B6FE8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="26" r="5"/><circle cx="33" cy="26" r="5"/><path d="M5 42c0-7 5-10 10-10s10 3 10 10M23 42c0-7 5-10 10-10s10 3 10 10M12 6h24a3 3 0 013 3v8a3 3 0 01-3 3H24l-5 4v-4h-7a3 3 0 01-3-3V9a3 3 0 013-3z"/></svg><h3>Personal manager</h3><p>While you're working with us, you'll be assigned a personal manager to answer any questions and help guide you to achieve better results. If you want to do only certain orders, it's no problem. Your manager will organize everything.</p></article>
+  <article class="card rev"><svg viewBox="0 0 48 48" fill="none" stroke="#5B6FE8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="32" height="24" rx="3"/><path d="M3 38h42M13 27l6-6 5 4 8-9"/><circle cx="14" cy="15" r="2.5"/></svg><h3>Handy CRM system</h3><p>Our system simplifies your work experience by being both powerful and user friendly. You'll be able to manage orders, view your earnings balance, and chat with your personal manager or our 24/7 support team.</p></article>
+ </div>
+</div></section>
+
+<section class="pay-sec" id="payouts"><div class="wrap">
+ <div class="ctr rev"><h2>Get paid your way</h2><p>Choose the payout method that works best in your country. Tap a card to see how it works.</p></div>
+ <div class="grid3" id="payg"></div>
+ <p class="note">Logos are simplified illustrations. Available payout methods depend on your region.</p>
+</div></section>
+
+<section id="experts"><div class="wrap">
+ <div class="split rev"><h2>Meet our verified task helpers</h2><p>Browse our vetted field experts. Check their profiles, ratings, and reviews to learn more about the people behind EssayPro. If you have trouble, let our support team help you.</p></div>
+ <div class="filters" id="filters"></div>
+ <div id="list" aria-live="polite"></div>
+</div></section>
+
+<section class="steps" id="steps"><div class="wrap">
+ <div class="rev"><h2>Become an EssayPro writer in 5 easy steps</h2><p>Our writers are what makes our service remarkable and helps us stand out from the rest. That is why we take the hiring process very seriously. To join our multicultural team of experts, you need to know how to fully satisfy the client's request, and follow these steps:</p></div>
+ <div class="rev"><div class="tabs" role="tablist" id="tabs"></div>
+  <div class="stepbody"><div class="ring"><svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="50" stroke="#dcd8f3"/><circle id="arc" cx="60" cy="60" r="50"/></svg><span id="pct">15%</span></div>
+  <div role="tabpanel" aria-live="polite"><h3 id="st">Proof of identity</h3><p id="sd"></p></div></div></div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+ <h2>Frequently asked questions</h2><div class="grid2" id="acc"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="ftop">
+  <div>
+   <div class="stores">
+    <a href="#" class="store"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 2l11 10L4 22z" fill="#3ddc84"/><path d="M15 12l4-3 3 3-3 3z" fill="#ffd400"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a>
+    <a href="#" class="store"><svg width="20" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M16 2c0 2-1.5 4-3.5 4 0-2 1.500-4 3.500-4zM12 7c2 0 3 1 4.500 1 1 0 2.500-1 4-1-2 3-1.500 7 1.500 8-1 3-3 6-5 6-1.500 0-2-1-3.500-1s-2 1-3.500 1c-2 0-5-5-5-9s3-5 7-5z"/></svg><span><small>Available on the</small><b>App Store</b></span></a>
+    <svg width="64" height="64" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-label="QR code"><rect width="21" height="21" fill="#fff"/><g fill="#000"><path d="M1 1h7v7H1zM13 1h7v7h-7zM1 13h7v7H1z"/></g><g fill="#fff"><path d="M2 2h5v5H2zM14 2h5v5h-5zM2 14h5v5H2z"/></g><g fill="#000"><path d="M3 3h3v3H3zM15 3h3v3h-3zM3 15h3v3H3zM10 1h2v2h-2zM9 4h2v2H9zM10 9h3v2h-3zM14 10h2v3h-2zM17 12h3v2h-3zM10 14h2v3h-2zM13 16h3v2h-3zM18 17h2v3h-2zM9 18h2v2H9z"/></g></svg>
+   </div>
+   <div class="pay" aria-label="Payment methods"><span>Mastercard</span><span>Maestro</span><span style="color:#1a1f71">VISA</span><span> Pay</span><span>AMEX</span><span>Discover</span><span>JCB</span><span>Diners Club International</span></div>
+   <div class="seal"><svg width="76" height="76" viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#D9A726"/><circle cx="40" cy="40" r="31" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 2"/><text x="40" y="35" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Arial">100%</text><text x="40" y="48" text-anchor="middle" font-size="7" font-weight="700" fill="#fff" font-family="Arial">MONEY BACK</text><text x="40" y="57" text-anchor="middle" font-size="7" font-weight="700" fill="#fff" font-family="Arial">GUARANTEE</text></svg><span>* the money back guarantee operates according to our <a href="#" style="text-decoration:underline">Refund Policy</a></span></div>
+  </div>
+  <div class="nl"><h4>Subscribe</h4>
+   <form id="nlf" novalidate><div class="lab"><span id="nlerr" role="alert">Please enter a valid email address!</span><span>No spam</span></div>
+   <div><input type="email" id="nle" placeholder="Your email address" aria-label="Email address"><button class="send">Send</button></div>
+   <label><input type="checkbox" id="nlc"><span>By subscribing, I agree to receive email updates and promotional content, and I accept the <a href="#" style="text-decoration:underline">Privacy Policy</a></span></label>
+   <div id="nlok" role="status"></div></form></div>
+ </div>
+ <div class="fmid">
+  <div><h4>Legal &amp; Policies</h4><ul><li><a href="#">Terms and conditions</a></li><li><a href="#">Refund policy</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Cookies policy</a></li><li><a href="#">Code of Conduct</a></li></ul></div>
+  <div><h4>Popular services</h4><ul><li><a href="#">Dissertation writing service</a></li><li><a href="#">Research paper writing service</a></li><li><a href="#">Do my assignment for me</a></li><li><a href="#">College essay writing service</a></li><li><a href="#">Thesis writing service</a></li><li><a href="#">Pay someone to do my homework</a></li></ul></div>
+  <div><h4>Other</h4><ul><li><a href="#">Writing tools</a></li><li><a href="#">Contact us</a></li><li><a href="#faq">Help center</a></li><li><a href="#">Blog</a></li><li><a href="#steps">Become an expert</a></li></ul></div>
+ </div>
+ <div class="fbot">
+  <div><a href="#top" class="logo"><span class="badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="11" height="16" rx="2"/><path d="M8 9h5M20 6l-6 8-1 3 3-1 6-8z"/></svg></span><b>ESSAYPRO<em>.COM</em></b></a>
+   <select aria-label="Language and region"><option>Global</option><option>English (US)</option><option>English (UK)</option><option>Español</option><option>Français</option></select></div>
+  <p><b>How our service is used:</b> Our expert's notes are NOT intended to be forwarded as finalized projects, as it is only strictly meant to be used for research and study purposes. We do not endorse or condone any type of plagiarism.</p>
+  <div class="soc"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="X">X</a><a href="#" aria-label="TikTok">tt</a><a href="#" aria-label="YouTube">▶</a></div>
+ </div>
+</div></footer>
+
+<div class="fl" style="left:20px"><button class="fb" id="ckb" aria-label="Cookie settings" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B6FE8" stroke-width="1.8" stroke-linecap="round"><path d="M21 12a9 9 0 11-9-9 4 4 0 005 5 3 3 0 004 4z"/><path d="M8 11h.01M12 16h.01M15 12h.01M8 15h.01"/></svg></button></div>
+<div class="fl" style="right:20px"><button class="fb" id="up" aria-label="Scroll to top"><svg width="18" height="18" fill="none" stroke="#23293A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15V3M3 8l6-6 6 6"/></svg></button><button class="fb k" id="chb" aria-label="Open live chat" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2h-9l-5 4v-4H4a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg></button></div>
+<div class="pop" id="ck" role="dialog" aria-label="Cookie settings"><h3 style="font-size:1.05rem">Cookie settings</h3>
+ <div class="tg">Essential <input type="checkbox" checked disabled></div><div class="tg">Analytics <input type="checkbox"></div><div class="tg">Marketing <input type="checkbox"></div>
+ <button class="btn btn-p" style="width:100%;margin-top:8px" id="cks">Save</button></div>
+<div class="pop" id="chat" role="dialog" aria-label="Live chat"><h3 style="font-size:1.05rem">Live chat <span style="color:var(--g);font-size:.75rem">● Online</span></h3>
+ <div class="msgs" id="msgs"><div class="m s">Hi! How can we help you today?</div></div>
+ <div class="qp"><button>How do I get paid?</button><button>How to apply?</button><button>Talk to a manager</button></div></div>
+<div class="ov" id="ov"><div class="mod" role="dialog" aria-modal="true" id="mod"><button class="x" aria-label="Close" id="mx">×</button><div id="mb"></div></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* modal */
+let last=null;
+function openM(html){const ov=$('#ov');if(!ov.classList.contains('open'))last=document.activeElement;ov.classList.remove('closing');$('#mb').innerHTML=html;ov.classList.add('open');($('#mb input,#mb textarea')||$('#mx')).focus()}
+function closeM(){const ov=$('#ov');ov.classList.remove('open');ov.classList.add('closing');setTimeout(()=>ov.classList.remove('closing'),250);last&&last.focus()}
+$('#mx').onclick=closeM;$('#ov').onclick=e=>{if(e.target.id==='ov')closeM()};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if($('#ov').classList.contains('open'))closeM();$$('.dd.open').forEach(d=>{d.classList.remove('open');$('button',d).setAttribute('aria-expanded','false')});$$('.pop.open').forEach(p=>p.classList.remove('open'));$('#nav').classList.remove('open')}
+ if(e.key==='Tab'&&$('#ov').classList.contains('open')){const f=$$('#mod button,#mod input,#mod textarea').filter(x=>!x.disabled),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+function form(title,fields,btn,ok){
+ return `<h3>${title}</h3><form novalidate data-ok="${esc(ok)}">${fields.map(f=>f[2]==='ta'?`<label>${f[0]}<textarea name="${f[1]}" rows="3" required></textarea></label>`:`<label>${f[0]}<input name="${f[1]}" type="${f[2]||'text'}" required></label>`).join('')}<button class="btn btn-p">${btn}</button><div class="ok" role="status"></div></form>`}
+$('#mb').addEventListener('submit',e=>{e.preventDefault();const f=e.target,o=$('.ok:last-of-type',f)||$('.ok',f);let msg='',good=false;
+ const em=i=>i.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value);
+ if(f.dataset.phone){const ph=$('[name=ph]',f),cd=$('[name=code]',f),box=cd.parentNode;
+  if(box.hidden){if(ph.value.replace(/\D/g,'').length<7)msg='Enter a valid phone number.';else if(FB_ON){fbPhoneSend(ph.value.trim(),f,o,box,cd);return}else{box.hidden=false;cd.focus();msg='Demo: code sent. Use 123456.';good=true}}
+  else if(FB_ON){fbPhoneVerify(cd.value.trim(),f,o);return}
+  else if(cd.value.trim()!=='123456')msg='That code is not correct. Try 123456 in this demo.';
+  else{msg=f.dataset.ok;good=true}}
+ else{const pw=$('[data-pw]',f),cf=$('[name=c]',f);
+  if($$('[required]',f).some(i=>!i.value.trim()||em(i)))msg='Please fill in all fields correctly.';
+  else if(pw&&!RULES.every(r=>r[1](pw.value)))msg='Your password does not meet all the requirements yet.';
+  else if(pw&&cf&&cf.value!==pw.value)msg='Passwords do not match.';
+  else{msg=f.dataset.ok;good=true}}
+ o.style.color=good?'':'#c2410c';o.textContent=msg;if(good&&FB_ON&&f.dataset.mode)fbSubmit(f,o)});
+
+/* nav */
+$('#burger').onclick=function(){const o=$('#nav').classList.toggle('open');this.setAttribute('aria-expanded',o)};
+$$('.dd>button').forEach(b=>b.onclick=e=>{e.stopPropagation();const d=b.parentNode,o=!d.classList.contains('open');$$('.dd.open').forEach(x=>{x.classList.remove('open');$('button',x).setAttribute('aria-expanded','false')});d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+document.addEventListener('click',()=>$$('.dd.open').forEach(x=>x.classList.remove('open')));
+$$('nav a[href^="#"]').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
+/* experts */
+const E=[
+{n:'Paul S.',s:'Business and Management',r:'4.89',t:90,c:1284,d:"Master's in Business Administration",b:'Ten years in consulting and marketing strategy. Specializes in case studies, business plans and market analysis.',rv:['Clear structure and perfect citations.','Delivered a day early. Great communication!'],col:'#5B6FE8',on:1},
+{n:'Maria L.',s:'Nursing',r:'4.95',t:96,c:932,d:'BSN, Registered Nurse',b:'Clinical nurse with experience in patient care plans, evidence-based practice papers and public health.',rv:['Accurate and well sourced.','Exactly what the rubric asked for.'],col:'#E8607A',on:1},
+{n:'James K.',s:'English',r:'4.82',t:88,c:1510,d:'MA English Literature',b:'Literary analysis, argumentative essays and creative writing coach with a focus on MLA and Chicago style.',rv:['Insightful analysis, great flow.','Followed all instructions closely.'],col:'#2BA6A0',on:0},
+{n:'Dr. Aisha N.',s:'Psychology',r:'4.91',t:94,c:760,d:'PhD Clinical Psychology',b:'Research methods, APA-formatted literature reviews and statistics interpretation for psychology courses.',rv:['Deep knowledge of the subject.','Very responsive to revisions.'],col:'#8B5CF6',on:1},
+{n:'Daniel O.',s:'Computer Science',r:'4.78',t:85,c:641,d:"MSc Computer Science",b:'Algorithms, software design reports and technical documentation with clear explanations.',rv:['Technical and easy to follow.','Great diagrams and references.'],col:'#F59E0B',on:0},
+{n:'Grace W.',s:'Law',r:'4.87',t:91,c:588,d:'LLB, LLM Commercial Law',b:'Case briefs, contract analysis and legal memos using OSCOLA and Bluebook referencing.',rv:['Precise legal reasoning.','Strong use of case law.'],col:'#0EA5E9',on:1},
+{n:'Samuel M.',s:'Economics',r:'4.84',t:89,c:703,d:'MA Economics',b:'Microeconomics, econometrics and policy analysis with data-driven arguments.',rv:['Excellent use of data.','Clear and well organized.'],col:'#16A34A',on:1}];
+const main=['All subjects','Business and Management','Nursing','English','Healthcare','Psychology','Law'];
+const extra=['Computer Science','Economics','Finance','Biology','History','Engineering'];
+let cur='All subjects';
+const fb=$('#filters');
+fb.innerHTML=main.map(m=>`<button class="pill" aria-pressed="${m===cur}">${m}</button>`).join('')+`<select id="more" aria-label="More subjects"><option value="">+142 subjects</option>${extra.map(x=>`<option>${x}</option>`).join('')}</select>`;
+function render(){
+ $$('.pill',fb).forEach(p=>p.setAttribute('aria-pressed',p.textContent===cur));
+ const l=E.filter(e=>cur==='All subjects'||e.s===cur);
+ $('#list').innerHTML=l.length?l.map(e=>`<div class="exp"><div class="id"><div class="av" style="background:${e.col}">${e.n[0]}${e.n.split(' ')[1][0]}</div><div><div class="nm">${esc(e.n)}<svg width="18" height="18" viewBox="0 0 20 20" aria-label="Verified"><circle cx="10" cy="10" r="10" fill="#3B82F6"/><path d="M5.500 10.500l3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="on"><i style="background:${e.on?'var(--g)':'#aab'}"></i>${e.on?'Online':'Offline'}</div><div class="sub">${e.s}</div></div></div>
+ <div><div class="st"><span>Last 100 reviews:</span><b>${e.r} <span class="star">★</span></b></div><div class="st"><span>On-Time:</span><b>${e.t}%</b></div></div>
+ <div><button class="btn btn-o" data-c="${E.indexOf(e)}">Contact writer</button><button class="btn btn-l" data-a="${E.indexOf(e)}">About writer</button></div></div>`).join(''):'<p class="none">No writers in this subject yet.</p>';
+}
+fb.onclick=e=>{if(e.target.classList.contains('pill')){cur=e.target.textContent;$('#more').value='';render()}};
+$('#more').onchange=e=>{if(e.target.value){cur=e.target.value;render()}};
+$('#list').onclick=e=>{const c=e.target.dataset.c,a=e.target.dataset.a;
+ if(c!=null){const x=E[c];openM(form('Contact '+esc(x.n),[['Your email','e','email'],['Order details','m','ta']],'Send inquiry','Inquiry sent (simulated). '+x.n+' will reply shortly.'))}
+ if(a!=null){const x=E[a];openM(`<h3>${esc(x.n)} · ${x.s}</h3><p>${x.b}</p><p style="margin-top:10px"><b>Degree:</b> ${x.d}<br><b>Completed orders:</b> ${x.c.toLocaleString()}<br><b>Rating:</b> ${x.r} ★ · <b>On-time:</b> ${x.t}%</p><h3 style="font-size:1rem;margin-top:14px">Sample reviews</h3>${x.rv.map(r=>`<div class="rv">“${r}”</div>`).join('')}`)}};
+render();
+/* stepper */
+const S=[['Proof of identity',15,"First, you'll provide documentation to verify your identity. This information allows us to provide your payment and helps keep our platform safe for our customers."],['Diploma verification',35,'Upload academic credentials or certificates so our quality team can verify your subject-matter qualifications and match you to relevant orders.'],['Provide writing samples',55,'Submit original examples of your past academic or research writing to showcase structure, clarity, sourcing, and formatting standards.'],['Test assignment',75,'Complete a short evaluation essay following strict prompt instructions, citation rules, and originality guidelines within a set deadline.'],['Trial period',100,'Start taking live client orders under closer quality review with guidance from your personal manager before unlocking full writer privileges.']];
+const tb=$('#tabs');tb.innerHTML=S.map((s,i)=>`<button role="tab" aria-selected="${!i}">${s[0]} (${s[1]}%)</button>`).join('');
+function step(i){$$('button',tb).forEach((b,j)=>b.setAttribute('aria-selected',i===j));$('#arc').style.strokeDashoffset=314*(1-S[i][1]/100);$('#pct').textContent=S[i][1]+'%';$('#st').textContent=S[i][0];$('#sd').textContent=S[i][2]}
+tb.onclick=e=>{const i=$$('button',tb).indexOf(e.target);if(i>-1)step(i)};
+step(0);
+/* faq */
+const F=[['How can I improve my order acceptance and payment rate?','Reply quickly, read order instructions carefully, and only bid on subjects you know well. Consistent on-time delivery and positive client ratings raise your acceptance rate, and your personal manager can suggest orders that match your profile.'],['A customer did not reply to my message/offer. Why?','Clients often compare several offers or are busy. Keep your message short and specific, mention relevant experience, and follow up politely. If there is no answer after a day, move on to other orders or ask your manager.'],['How do I receive my earnings?','Earnings are paid twice a month, on the 15th and on the last day of the month. Most payouts go through Payoneer, and direct bank transfers are also available. Check your balance anytime in the CRM earnings dashboard.'],['How do order payments work?','When a client confirms an order, the payment is held securely. After you deliver and the order is completed, the amount is added to your earnings balance and paid out in the next semi-monthly payment.']];
+$('#acc').innerHTML=F.map((f,i)=>`<div class="acc"><button aria-expanded="false" aria-controls="a${i}" id="q${i}">${f[0]}<span aria-hidden="true">+</span></button><div class="ans" id="a${i}" role="region" aria-labelledby="q${i}"><div><p>${f[1]}</p></div></div></div>`).join('');
+$('#acc').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')};
+/* newsletter */
+$('#nlf').onsubmit=e=>{e.preventDefault();const v=$('#nle').value.trim(),ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),c=$('#nlc').checked,er=$('#nlerr'),o=$('#nlok');
+ o.textContent='';er.style.visibility=ok?'hidden':'visible';
+ if(ok&&!c){er.textContent='Please accept the Privacy Policy to subscribe.';er.style.visibility='visible'}else if(ok){er.textContent='Please enter a valid email address!';o.textContent='Thanks! You are subscribed (simulated).';e.target.reset()}else er.textContent='Please enter a valid email address!'};
+/* widgets */
+const up=$('#up');addEventListener('scroll',()=>up.classList.toggle('show',scrollY>300),{passive:true});
+up.onclick=()=>scrollTo({top:0});
+function tog(p,b){const o=p.classList.toggle('open');b.setAttribute('aria-expanded',o)}
+$('#ckb').onclick=()=>{$('#chat').classList.remove('open');tog($('#ck'),$('#ckb'))};
+$('#cks').onclick=()=>{$('#ck').classList.remove('open');$('#ckb').setAttribute('aria-expanded','false')};
+function chat(){$('#ck').classList.remove('open');tog($('#chat'),$('#chb'))}
+$('#chb').onclick=chat;$$('[data-chat]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#chat').classList.add('open')});
+$('.qp').onclick=e=>{if(e.target.tagName!=='BUTTON')return;const m=$('#msgs'),t=e.target.textContent;m.insertAdjacentHTML('beforeend',`<div class="m u">${t}</div>`);m.scrollTop=m.scrollHeight;
+ setTimeout(()=>{m.insertAdjacentHTML('beforeend',`<div class="m s">Thanks! A support agent will join this chat shortly (simulated reply).</div>`);m.scrollTop=m.scrollHeight},900)};
+
+/* ================= FIREBASE AUTH =================
+   1) Firebase console > Project settings > Your apps > Web app > copy the config.
+   2) Paste the values below. Leave apiKey empty to stay in demo mode. */
+const FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""};
+let fbAuth=null,fbConf=null,fbRC=null;
+const FB_ON=(()=>{try{if(!FIREBASE_CONFIG.apiKey||typeof firebase==='undefined')return false;firebase.initializeApp(FIREBASE_CONFIG);fbAuth=firebase.auth();return true}catch(e){console.error(e);return false}})();
+const FBM={'auth/invalid-credential':'Wrong email or password.','auth/user-not-found':'No account with that email.','auth/wrong-password':'Wrong email or password.','auth/email-already-in-use':'That email is already registered. Try logging in.','auth/weak-password':'Password is too weak.','auth/too-many-requests':'Too many attempts. Please wait and try again.','auth/popup-closed-by-user':'The sign-in window was closed.','auth/invalid-phone-number':'Enter the phone number with country code, e.g. +254…','auth/invalid-verification-code':'That code is not correct.','auth/network-request-failed':'Network error. Check your connection.','auth/operation-not-allowed':'This sign-in method is not enabled in Firebase yet.','auth/unauthorized-domain':'This domain is not authorized in Firebase yet.'};
+const fbMsg=e=>FBM[e.code]||('Sign-in problem: '+(e.code||e.message));
+function fbUser(u){$$('.auth').forEach(a=>{if(!a.dataset.o)a.dataset.o=a.innerHTML;a.innerHTML=u?`<span style="align-self:center;font-weight:600;color:var(--h);font-size:.88rem">${esc(u.displayName||u.email||u.phoneNumber||'Account')}</span><button class="btn btn-l" data-logout>Log out</button>`:a.dataset.o})}
+if(FB_ON)fbAuth.onAuthStateChanged(fbUser);
+function fbDone(o,msg){if(o){o.style.color='#15803d';o.textContent=msg}setTimeout(closeM,1100)}
+function fbBad(o,err){if(o){o.style.color='#c2410c';o.textContent=fbMsg(err)}}
+async function fbSubmit(f,o){const m=f.dataset.mode,e=$('[name=e]',f).value.trim(),p=$('[name=p]',f).value;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){o.style.color='#c2410c';o.textContent='Use your account email address.';return}
+ o.style.color='';o.textContent='Please wait…';
+ try{try{localStorage.setItem('ep_role',m.indexOf('client')===0?'client':'writer')}catch(_){}
+  if(m==='login'||m==='client'){await fbAuth.signInWithEmailAndPassword(e,p);fbDone(o,'Signed in.')}
+  else{const c=await fbAuth.createUserWithEmailAndPassword(e,p),n=$('[name=n]',f);
+   if(n&&n.value.trim()){await c.user.updateProfile({displayName:n.value.trim()});fbUser(fbAuth.currentUser)}
+   try{await c.user.sendEmailVerification()}catch(_){}
+   fbDone(o,'Account created. Check your email to verify your address.')}
+ }catch(err){fbBad(o,err)}}
+function fbSocial(n){const t=$('#sst'),mk={Gmail:()=>new firebase.auth.GoogleAuthProvider(),Apple:()=>new firebase.auth.OAuthProvider('apple.com'),Facebook:()=>new firebase.auth.FacebookAuthProvider()}[n];
+ if(t){t.style.color='';t.textContent='Opening '+n+'…'}
+ fbAuth.signInWithPopup(mk()).then(()=>fbDone(t,'Signed in with '+n+'.')).catch(err=>fbBad(t,err))}
+async function fbPhoneSend(num,f,o,box,cd){o.style.color='';o.textContent='Sending code…';
+ try{try{fbRC&&fbRC.clear()}catch(_){}fbRC=new firebase.auth.RecaptchaVerifier('rc',{size:'normal'});
+  fbConf=await fbAuth.signInWithPhoneNumber(num.replace(/[\s()-]/g,''),fbRC);box.hidden=false;cd.focus();o.textContent='Code sent. Enter the 6-digit code.'}
+ catch(err){fbBad(o,err);try{fbRC&&fbRC.clear()}catch(_){}fbRC=null}}
+async function fbPhoneVerify(code,f,o){if(!fbConf){o.style.color='#c2410c';o.textContent='Request a code first.';return}
+ try{await fbConf.confirm(code);fbDone(o,'Signed in with your phone.')}catch(err){fbBad(o,err)}}
+function fbForgot(){const f=$('#mb form'),o=f&&$('.ok',f),e=f&&$('[name=e]',f);if(!o)return;const v=e.value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){o.style.color='#c2410c';o.textContent='Enter your email above, then tap “Forgot password?”.';return}
+ if(!FB_ON){o.style.color='';o.textContent='Demo only: a reset link would be sent to '+v+'.';return}
+ fbAuth.sendPasswordResetEmail(v).then(()=>{o.style.color='#15803d';o.textContent='Reset link sent. Check your email.'}).catch(err=>fbBad(o,err))}
+/* ================= END FIREBASE ================= */
+/* ---- v2: auth methods, strong passwords, client portal, info cards ---- */
+const RULES=[['At least 10 characters',v=>v.length>=10],['Uppercase letter (A–Z)',v=>/[A-Z]/.test(v)],['Lowercase letter (a–z)',v=>/[a-z]/.test(v)],['A number (0–9)',v=>/\d/.test(v)],['A symbol (!@#$…)',v=>/[^A-Za-z0-9\s]/.test(v)],['No spaces',v=>!/\s/.test(v)]];
+const G='<svg width="20" height="20" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3-3C17.2 1.8 14.8.8 12 .8 7.700.8 4 3.300 2.200 6.900l3.500 2.700C6.600 7 9 5 12 5z"/><path fill="#4285F4" d="M23.200 12.300c0-.8-.1-1.500-.2-2.200H12v4.300h6.300c-.3 1.400-1.100 2.600-2.300 3.400l3.500 2.700c2.100-1.900 3.700-4.800 3.700-8.200z"/><path fill="#FBBC05" d="M5.700 14.300A7 7 0 015.300 12c0-.8.100-1.600.4-2.300L2.200 7C1.500 8.500 1 10.200 1 12s.5 3.500 1.200 5z"/><path fill="#34A853" d="M12 23.200c3 0 5.500-1 7.400-2.700l-3.500-2.700c-1 .7-2.300 1.100-3.900 1.100-3 0-5.500-2-6.400-4.800l-3.500 2.700C4 20.700 7.700 23.200 12 23.200z"/></svg>';
+const AP='<svg width="15" height="17" viewBox="0 0 24 24" fill="#000"><path d="M16 2c0 2-1.5 4-3.5 4 0-2 1.5-4 3.5-4zM12 7c2 0 3 1 4.500 1 1 0 2.500-1 4-1-2 3-1.500 7 1.500 8-1 3-3 6-5 6-1.500 0-2-1-3.500-1s-2 1-3.500 1c-2 0-5-5-5-9s3-5 7-5z"/></svg>';
+const FB='<svg width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.500 20v-6.500h2.200l.4-2.700h-2.600V9.200c0-.8.300-1.300 1.400-1.300h1.300V5.500c-.2 0-1-.1-2-.1-2 0-3.400 1.200-3.400 3.500v1.900H8.600v2.700h2.200V20z"/></svg>';
+const PH='<svg width="15" height="17" viewBox="0 0 24 24" fill="none" stroke="#23293A" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>';
+const soc=()=>`<button type="button" class="gm" data-sc="Gmail">${G}<span>Continue with Gmail</span></button><div class="sg"><button type="button" class="so" data-sc="Apple">${AP}Apple</button><button type="button" class="so" data-sc="Facebook">${FB}Facebook</button><button type="button" class="so" data-sc="Phone">${PH}Phone</button></div><div class="ok" id="sst" role="status"></div><div class="or"><span>or use email</span></div>`;
+const pwIn=(n,ac)=>`<div class="pw"><input name="${n}" type="password" autocomplete="${ac}" required><button type="button" class="eye" data-eye aria-label="Show or hide password">Show</button></div>`;
+const pwNew=()=>`<label>Password<div class="pw"><input name="p" type="password" data-pw autocomplete="new-password" required><button type="button" class="eye" data-eye aria-label="Show or hide password">Show</button></div></label><div class="sbar"><i></i></div><div class="sl">Password strength</div><ul class="rl">${RULES.map(r=>`<li>${r[0]}</li>`).join('')}</ul><button type="button" class="gen" data-gen>Suggest a strong password</button><label>Confirm password<input name="c" type="password" autocomplete="new-password" required></label>`;
+function authM(k){
+ if(k==='login')return openM(`<h3>Welcome back, writer</h3><p style="font-size:.9rem;margin-bottom:14px">Log in to your writer dashboard.</p>${soc()}<form novalidate data-mode="login" data-ok="Demo only: you are signed in (simulated)."><label>Email<input name="e" type="email" autocomplete="email" required></label><label>Password${pwIn('p','current-password')}</label><button class="btn btn-p">Log In</button><div class="ok" role="status"></div></form><p class="sw"><a href="#" data-forgot>Forgot password?</a> · New here? <a href="#" data-auth="signup">Create an account</a> · <a href="#" data-auth="client">Client portal</a></p>`);
+ if(k==='client')return openM(`<div class="cph"><span class="cpi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><div><h3>Client Portal</h3><p>Track orders, message your writer and download drafts.</p></div></div>${soc()}<form novalidate data-mode="client" data-ok="Demo only: welcome to your client portal (simulated)."><label>Email or order number<input name="e" autocomplete="username" required></label><label>Password${pwIn('p','current-password')}</label><button class="btn btn-o">Enter client portal</button><div class="ok" role="status"></div></form><p class="sw"><a href="#" data-forgot>Forgot password?</a> · New client? <a href="#" data-auth="clientsignup">Create a client account</a> · <a href="#" data-auth="login">Writer log in</a></p>`);
+ const cl=k==='clientsignup';
+ openM(`<h3>${cl?'Create your client account':'Create your writer account'}</h3><p style="font-size:.9rem;margin-bottom:14px">${cl?'Order, track and chat with experts in one place.':'Join the team and start choosing your assignments.'}</p>${soc()}<form novalidate data-mode="${cl?'clientsignup':'signup'}" data-ok="Demo only: account created (simulated)."><label>Full name<input name="n" autocomplete="name" required></label><label>Email<input name="e" type="email" autocomplete="email" required></label>${pwNew()}<button class="btn ${cl?'btn-o':'btn-p'}">Create account</button><div class="ok" role="status"></div></form><p class="sw">Already registered? <a href="#" data-auth="${cl?'client':'login'}">Log in</a></p>`)}
+function phoneM(){openM(`<h3>Log in with your phone</h3><p style="font-size:.9rem">We'll text you a one-time code (simulated).</p><form novalidate data-phone="1" data-ok="Demo only: you are signed in with your phone (simulated)."><label>Phone number<input name="ph" type="tel" autocomplete="tel" placeholder="+254 700 000000" required></label><label hidden>6-digit code<input name="code" inputmode="numeric" maxlength="6"></label><div id="rc"></div><button class="btn btn-p">Continue</button><div class="ok" role="status"></div></form><p class="sw"><a href="#" data-auth="login">← Back to all log in options</a></p>`)}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-forgot]')){e.preventDefault();return fbForgot()}if(e.target.closest('[data-logout]')){fbAuth&&fbAuth.signOut();return}const a=e.target.closest('[data-auth]');if(a){e.preventDefault();$('#nav').classList.remove('open');return authM(a.dataset.auth)}
+ const sc=e.target.closest('[data-sc]');if(sc){if(sc.dataset.sc==='Phone')return phoneM();if(FB_ON)return fbSocial(sc.dataset.sc);const t=$('#sst');if(t)t.textContent='Demo: "Continue with '+sc.dataset.sc+'" is simulated. Connect your OAuth provider to enable it.';return}
+ const ey=e.target.closest('[data-eye]');if(ey){const i=$('input',ey.parentNode),h=i.type==='password';i.type=h?'text':'password';ey.textContent=h?'Hide':'Show';return}
+ if(e.target.closest('[data-gen]')){const f=e.target.closest('form'),sets=['ABCDEFGHJKLMNPQRSTUVWXYZ','abcdefghijkmnopqrstuvwxyz','23456789','!@#$%&*?'],r=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;let c=sets.map(x=>x[r(x.length)]);const all=sets.join('');while(c.length<14)c.push(all[r(all.length)]);for(let i=c.length-1;i>0;i--){const j=r(i+1);[c[i],c[j]]=[c[j],c[i]]}const v=c.join(''),p=$('[data-pw]',f),cf=$('[name=c]',f);p.value=cf.value=v;p.type='text';$('[data-eye]',f).textContent='Hide';p.dispatchEvent(new Event('input',{bubbles:true}));return}
+ const c=e.target.closest('[data-info]');if(c)return infoM(INFO[c.dataset.info]);
+ const y=e.target.closest('[data-pay]');if(y)return infoM(PAYO[y.dataset.pay]);
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-info],[data-pay]')){e.preventDefault();e.target.click()}});
+$('#mb').addEventListener('input',e=>{const t=e.target;if(!t.matches('[data-pw]'))return;const f=t.closest('form'),v=t.value,ok=RULES.map(r=>r[1](v));$$('.rl li',f).forEach((li,i)=>li.classList.toggle('ok2',ok[i]));const n=ok.filter(Boolean).length,lv=n<=2?['Weak','#ef4444']:n<=4?['Fair','#f59e0b']:n===5?['Good','#84cc16']:['Strong','#22c55e'],b=$('.sbar i',f),l=$('.sl',f);b.style.width=(n/RULES.length*100)+'%';b.style.background=lv[1];l.textContent=v?'Strength: '+lv[0]:'Password strength';l.style.color=v?lv[1]:''});
+function infoM(d){openM(`<h3>${d.t}</h3><p>${d.s}</p><ul class="pts">${d.p.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn btn-p" data-auth="signup">Apply as a Writer</button>`)}
+const INFO=[
+{t:'Flexible workload',s:'You decide how much you work and when. There are no shifts and no minimum hours.',p:['Pick orders that match your subjects and deadlines.','Writers typically manage up to three orders per day; take more whenever you want.','Pause or slow down at any time, for exams, travel or rest.','New orders arrive all day, so there is always something to choose from.']},
+{t:'Timely payments',s:'Earnings are paid twice a month, so you always know when money is coming.',p:['Payout dates: the 15th and the last day of each month.','Most payments go through Payoneer; direct bank transfer is also available.','See every payment and balance in your CRM earnings dashboard.','Pick your preferred method in the “Get paid your way” section below.']},
+{t:'Personal manager',s:'A real person on your side from your first order onward.',p:['Ask questions about instructions, formatting or deadlines.','Get feedback to improve your ratings and acceptance rate.','Want only certain subjects or order types? Your manager arranges it.','Reach them through chat inside the CRM.']},
+{t:'Handy CRM system',s:'One dashboard for everything you do on the platform.',p:['Browse, accept and track orders in one place.','View your earnings balance and payout history.','Chat with your manager or the 24/7 support team.','Simple, fast and friendly on phones and laptops.']}];
+const mk=h=>`<span class="lg"${h}`;
+const PAYO=[
+{n:'Payoneer',l:'<span class="lg" style="color:#FF4800">Payoneer</span>',t:'Payoneer',s:'The most common payout method for our writers.',p:['Receive earnings on the 15th and last day of each month.','Withdraw to a local bank account or keep a balance.','Link your account once in the CRM, then payouts are automatic.','Fees and timing depend on your region and are shown before you confirm.']},
+{n:'PayPal',l:'<span class="lg" style="font-style:italic"><span style="color:#003087">Pay</span><span style="color:#009CDE">Pal</span></span>',t:'PayPal',s:'Get paid straight to your PayPal wallet.',p:['Add your PayPal email in your payout settings.','Funds arrive with your semi-monthly payout.','Withdraw to a card or bank from PayPal.','Availability and fees depend on your country.']},
+{n:'Bank transfer',l:'<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#5B6FE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18L24 7l20 11zM8 40h32M10 22v14M20 22v14M28 22v14M38 22v14"/></svg>',t:'Bank transfer',s:'Send your earnings directly to your bank account.',p:['Add your bank details securely in the CRM.','Paid with the same schedule: the 15th and the last day of the month.','Good if you prefer not to use a wallet app.','Processing time depends on your bank.']},
+{n:'Wise',l:'<span class="lg" style="background:#9FE870;color:#163300;padding:2px 14px;border-radius:10px">wise</span>',t:'Wise',s:'Low-cost international transfers to your local account.',p:['Receive in your local currency where supported.','Add your Wise details to your payout settings.','Shown rates and fees appear before you confirm.','Availability depends on your region.']},
+{n:'Skrill',l:'<span class="lg" style="color:#8A1B7E">Skrill</span>',t:'Skrill',s:'An e-wallet option for worldwide payouts.',p:['Add your Skrill email in your payout settings.','Receive funds with your semi-monthly payout.','Move money to a card or bank from your wallet.','Availability and fees depend on your region.']}];
+$('#payg').innerHTML=PAYO.map((d,i)=>`<article class="card po rev" data-pay="${i}" tabindex="0" role="button" aria-label="${d.n} payout details"><div class="lgbox">${d.l}</div><h3>${d.n}</h3><span class="more">Learn more ›</span></article>`).join('');
+$$('.ben .card').forEach((c,i)=>{c.dataset.info=i;c.tabIndex=0;c.setAttribute('role','button');c.insertAdjacentHTML('beforeend','<span class="more">Learn more ›</span>')});
+/* reveal */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1}):null;
+$$('.rev').forEach((r,i)=>{r.style.transitionDelay=(i%4)*80+'ms';r.addEventListener('transitionend',()=>{r.style.transitionDelay='0ms'},{once:true});io?io.observe(r):r.classList.add('in')});
+</script>
+</body>
+</html>
